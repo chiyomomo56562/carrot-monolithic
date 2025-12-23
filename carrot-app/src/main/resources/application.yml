@@ -1,0 +1,96 @@
+spring:
+  application:
+    name: carrot-app
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    mongodb:
+      uri: mongodb://localhost:27017/carrot
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  cloud:
+    aws:
+      s3:
+        enabled-s3-resource-resolver: false
+      region:
+        static: ap-northeast-2
+      credentials:
+        access-key: ${AWS_ACCESS_KEY}
+        secret-key: ${AWS_SECRET_KEY}
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  elasticsearch:
+    rest:
+      uris: http://localhost:9200
+  servlet: 
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+  kafka:
+    admin:
+      auto-create: true
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    properties:
+      topic:
+        product-event: product.event
+        chat-event: chat.event
+        notification-request: notification.request
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: prometheus, health, info
+    metrics:
+      tags:
+        application: carrot-app
+
+jwt:
+  secret: thisisasecretkeyforjwtauthenticationcarrotappapplicationverylongsecretkey253
+  access-key-expiration: 900000 # 15minitue
+  refresh-key-expiration: 86400000 # 1 day
+
+opensearch:
+  host: localhost
+  port: 9200
+  uri: http://localhost:9200
+  product-index: product_v1
+  username: admin
+  password: Pass789!word1235!@
+
+aws:
+  s3:
+    bucket-name: carrot-bucket-anwisleesx
+    cloudfront-domain: ${CLOUDFRONT_DOMAIN}
+
+app:
+  base-url: http://localhost:8080
+
+logging.level:
+  org.springframework.web.socket: DEBUG
+  org.springframework.messaging: DEBUG
